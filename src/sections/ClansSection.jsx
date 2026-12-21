@@ -14,7 +14,7 @@ export const ClansSection = ({ liveData }) => {
       icon: Swords,
       color: '#00f0ff',
       title: 'Canal Exclusivo de Clanes',
-      desc: 'Servidor dedicado (Puerto 8371) reservado únicamente para escuadrones y guerras oficiales.'
+      desc: 'Canal exclusivo reservado únicamente para escuadrones y guerras oficiales entre clanes.'
     },
     {
       icon: Trophy,

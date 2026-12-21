@@ -16,13 +16,13 @@ export const serverConfig = {
   downloadUrl: "https://github.com/coxc4418-hue/wolfteam-latam-client/releases/latest/download/WolfTeam_Latam_Instalador.exe",
   launcherExecutable: "WolfTeam_Latam_Instalador.exe",
   targetOs: "Windows PC",
-  downloadNote: "Descarga directa del instalador oficial v1.6.51 (.exe) con Launcher NEO y auto-actualizador delta incluido.",
+  downloadNote: "Descarga directa del instalador oficial v1.6.51 (.exe) con Launcher NEO y actualizaciones automáticas incluidas.",
 
   // Official Logo & Hero Assets
   logoUrl: "/logo.png",
   heroBgUrl: "/assets/hero_neo_battlefield.jpg",
 
-  // Live Telemetry & Ranking Endpoints (HTTPS primary synced from AWS MySQL + bundled instant fallback)
+  // Live Telemetry & Ranking Endpoints (HTTPS live sync + bundled instant fallback)
   liveStats: {
     remoteUrl: "https://raw.githubusercontent.com/coxc4418-hue/wolfteam-latam-web/live-data/live-stats.json",
     fallbackUrl: "/live-stats.json",
@@ -33,8 +33,8 @@ export const serverConfig = {
   serverStatus: {
     currentStatus: "ONLINE",
     statusText: "Servidor Activo 24/7",
-    maintenanceNotice: "Servidores dedicados AWS activos 24/7 para toda Latinoamérica. El Launcher NEO descarga automáticamente cada parche delta.",
-    regionNode: "AWS US-East (Baja Latencia LATAM)",
+    maintenanceNotice: "Servidores dedicados activos 24/7 para toda Latinoamérica. El Launcher NEO descarga automáticamente cada actualización.",
+    regionNode: "Latinoamérica (Baja Latencia)",
     clientVersion: "v1.6.51 · Launcher NEO",
     apiEndpoint: null,
     isOnline: true
@@ -66,7 +66,7 @@ export const serverConfig = {
       image: "/assets/update_cryhp_wolf.jpg",
       highlights: [
         "Decaimiento constante de 0.7 HP/s en todos los modos de juego",
-        "Motor object.lto optimizado y parche delta ligero de solo 2.9 MB",
+        "Rendimiento optimizado con actualización ligera en segundos",
         "Cero reinstalación: el Launcher NEO lo aplica en segundos"
       ]
     },
@@ -91,8 +91,8 @@ export const serverConfig = {
       tag: "INFRAESTRUCTURA",
       tagColor: "#10b981",
       date: "Activo 24/7",
-      title: "Launcher NEO + Parches Delta & Canal de Clanes",
-      summary: "Infraestructura dedicada en AWS US-East con baja latencia para LATAM, registro directo integrado, verificación de integridad y Canal Exclusivo de Clanes activo.",
+      title: "Launcher NEO + Actualización Automática & Canal de Clanes",
+      summary: "Servidor dedicado con baja latencia para toda Latinoamérica, registro directo integrado, verificación de archivos y Canal Exclusivo de Clanes activo.",
       image: "/assets/highlight_arena_combat.jpg",
       highlights: [
         "Instalador único .exe con actualización automática incremental",

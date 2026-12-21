@@ -453,7 +453,7 @@ export const RankingSection = ({ liveData, isRefreshing, onRefresh }) => {
                     </span>
                   </div>
                   <span style={{ fontFamily: 'var(--font-tactical)', color: 'var(--blue-neon)', letterSpacing: '0.08em' }}>
-                    {liveData?.server?.version || 'v1.6.51'} · AWS US-EAST
+                    {liveData?.server?.version || 'v1.6.51'} · WOLFTEAM LATAM
                   </span>
                 </div>
               </div>

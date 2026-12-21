@@ -9,7 +9,7 @@ export const LiveKillTicker = ({ liveData }) => {
     {
       icon: Radio,
       color: '#10b981',
-      text: srv.online !== false ? 'SERVIDOR ONLINE 24/7 · AWS US-EAST' : 'VERIFICANDO ESTADO DEL SERVIDOR'
+      text: srv.online !== false ? 'SERVIDOR ONLINE 24/7 · LATINOAMÉRICA' : 'VERIFICANDO ESTADO DEL SERVIDOR'
     },
     {
       icon: Zap,

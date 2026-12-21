@@ -1,7 +1,18 @@
-import React from 'react';
-import { Logo } from '../components/Logo';
+import React, { useEffect, useState } from 'react';
 import { serverConfig } from '../config/serverConfig';
-import { Download, Trophy, Monitor, Sparkles, Users, Crosshair, Shield, Activity } from 'lucide-react';
+import { HeroCyberCanvas } from '../components/HeroCyberCanvas';
+import {
+  Download,
+  Trophy,
+  Sparkles,
+  Users,
+  Crosshair,
+  Shield,
+  Radio,
+  ChevronRight,
+  Flame,
+  Crown
+} from 'lucide-react';
 
 export const HeroSection = ({ liveData }) => {
   const srv = liveData?.server || {};
@@ -9,14 +20,49 @@ export const HeroSection = ({ liveData }) => {
   const totalUsers = srv.total_users ?? 8;
   const totalKills = srv.total_kills ?? 14;
   const totalClans = srv.total_clans ?? 0;
+  const leader = (liveData?.ranking_kills || [])[0] || null;
 
-  const hudStats = [
-    { icon: Activity, label: 'Estado', value: srv.online !== false ? 'ONLINE 24/7' : 'REVISANDO', accent: '#10b981' },
-    { icon: Users, label: 'Soldados', value: Number(totalUsers).toLocaleString('es-VE'), accent: '#00f0ff' },
-    { icon: Crosshair, label: 'Bajas Totales', value: Number(totalKills).toLocaleString('es-VE'), accent: '#a855f7' },
-    { icon: Shield, label: 'Clanes', value: totalClans > 0 ? String(totalClans) : 'T1 ABIERTA', accent: '#f59e0b' },
-    { icon: Sparkles, label: 'Parche Activo', value: version, accent: '#38bdf8' }
+  const featuredShowcase = [
+    {
+      badge: 'MÍTICA · ECLIPSE IMPERIAL',
+      title: 'M4A1 Eclipse Imperial',
+      subtitle: 'Cristal violeta brillante y emblema del lobo dorado.',
+      image: '/assets/designs/3150.png',
+      accent: '#a855f7'
+    },
+    {
+      badge: 'LEGENDARIA · MOCHILA',
+      title: 'Alas de Demonio',
+      subtitle: 'Rojo sangre en equipo Rojo · Violeta abismal en Azul.',
+      image: '/assets/designs/13010.png',
+      accent: '#f43f5e'
+    },
+    {
+      badge: 'ÉPICA · SERIE TRUENO',
+      title: 'FANAS AT Trueno',
+      subtitle: 'Acero de tormenta con chispas eléctricas en cada disparo.',
+      image: '/assets/designs/3062.png',
+      accent: '#00f0ff'
+    },
+    {
+      badge: 'LEGENDARIA · ROYAL',
+      title: 'XEM-8 Legend Royal',
+      subtitle: 'Acabado oro antiguo mate con chasis táctico negro.',
+      image: '/assets/designs/3080.png',
+      accent: '#f59e0b'
+    }
   ];
+
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % featuredShowcase.length);
+    }, 4200);
+    return () => clearInterval(id);
+  }, [featuredShowcase.length]);
+
+  const currentItem = featuredShowcase[slideIdx];
 
   return (
     <section
@@ -26,230 +72,454 @@ export const HeroSection = ({ liveData }) => {
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'center',
-        paddingTop: 'calc(var(--nav-height) + 46px)',
-        paddingBottom: '74px',
+        paddingTop: 'calc(var(--nav-height) + 34px)',
+        paddingBottom: '64px',
         overflow: 'hidden',
-        backgroundImage: `url('/assets/hero_neo_battlefield.jpg')`,
-        backgroundPosition: 'center center',
-        backgroundSize: 'cover',
-        backgroundRepeat: 'no-repeat'
+        backgroundColor: '#02040a'
       }}
     >
-      {/* Dramatic Cinematic Vignette & Cyber Nebula Overlays */}
-      <div
+      {/* Looping Cinematic Animated Video Background */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/assets/hero_neo_battlefield.jpg"
+        aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
-          background:
-            'radial-gradient(ellipse 75% 65% at 50% 40%, rgba(4, 10, 26, 0.42) 0%, rgba(2, 4, 12, 0.88) 82%, #02040a 100%)',
-          pointerEvents: 'none'
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          opacity: 0.52,
+          filter: 'saturate(1.18) contrast(1.08)',
+          pointerEvents: 'none',
+          zIndex: 0
         }}
-      />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background:
-            'linear-gradient(180deg, rgba(2, 4, 12, 0.72) 0%, rgba(2, 4, 12, 0.18) 45%, #02040a 100%)',
-          pointerEvents: 'none'
-        }}
-      />
+      >
+        <source src="/assets/hero_loop.mp4" type="video/mp4" />
+      </video>
 
-      {/* Animated Cyber Scan Beam */}
+      {/* Atmospheric Vignette & Neon Gradients */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '22%',
-          background: 'linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.08), transparent)',
-          animation: 'scan-beam 7s ease-in-out infinite',
-          pointerEvents: 'none'
+          inset: 0,
+          background:
+            'radial-gradient(ellipse 70% 70% at 72% 45%, rgba(0, 102, 255, 0.22) 0%, rgba(2, 4, 12, 0.78) 65%, #02040a 100%)',
+          pointerEvents: 'none',
+          zIndex: 1
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background:
+            'linear-gradient(90deg, rgba(2, 4, 12, 0.92) 0%, rgba(2, 4, 12, 0.65) 48%, rgba(2, 4, 12, 0.35) 100%), linear-gradient(180deg, rgba(2, 4, 12, 0.75) 0%, transparent 25%, transparent 78%, #02040a 100%)',
+          pointerEvents: 'none',
+          zIndex: 1
         }}
       />
 
-      <div className="container" style={{ position: 'relative', zIndex: 3, textAlign: 'center' }}>
-        {/* Futuristic Live Patch Pill */}
-        <div style={{ display: 'inline-flex', justifyContent: 'center', marginBottom: '26px' }}>
-          <a
-            href="#actualizaciones"
-            style={{
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '8px 20px',
-              background: 'rgba(6, 12, 28, 0.84)',
-              border: '1px solid rgba(0, 240, 255, 0.42)',
-              borderRadius: '9999px',
-              backdropFilter: 'blur(12px)',
-              boxShadow: '0 0 28px rgba(0, 102, 255, 0.3)'
-            }}
-          >
-            <span
+      {/* Real-Time Interactive Cyber Sparks, Streaks & Radar Canvas */}
+      <HeroCyberCanvas />
+
+      {/* Main Asymmetric Cyber-Esports Command Layout */}
+      <div className="container" style={{ position: 'relative', zIndex: 4 }}>
+        <div className="hero-split-grid">
+          {/* LEFT COLUMN: Command Title, CTAs & Live Counters */}
+          <div className="hero-left-col">
+            {/* Live Server Badge */}
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '22px' }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '6px 14px',
+                  borderRadius: '9999px',
+                  background: 'rgba(16, 185, 129, 0.16)',
+                  border: '1px solid rgba(16, 185, 129, 0.5)',
+                  fontFamily: 'var(--font-tactical)',
+                  fontSize: '0.82rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.14em',
+                  color: '#34d399'
+                }}
+              >
+                <span
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: '#10b981',
+                    boxShadow: '0 0 10px #10b981',
+                    animation: 'pulse-dot 1.8s infinite'
+                  }}
+                />
+                ONLINE 24/7
+              </span>
+              <a
+                href="#actualizaciones"
+                style={{
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 14px',
+                  borderRadius: '9999px',
+                  background: 'rgba(0, 240, 255, 0.12)',
+                  border: '1px solid rgba(0, 240, 255, 0.4)',
+                  fontFamily: 'var(--font-tactical)',
+                  fontSize: '0.82rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.12em',
+                  color: '#00f0ff'
+                }}
+              >
+                <Flame size={13} />
+                <span>PARCHE {version} · CRYHP SUAVE</span>
+              </a>
+            </div>
+
+            {/* Brand Emblem + Giant Futuristic Title */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
+              <img
+                src={serverConfig.logoUrl}
+                alt="WolfTeam LATAM"
+                style={{
+                  width: '54px',
+                  height: '54px',
+                  objectFit: 'contain',
+                  filter: 'var(--glow-logo)'
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: 'var(--font-tactical)',
+                  fontSize: '1.05rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.22em',
+                  color: '#94a3b8'
+                }}
+              >
+                WOLFTEAM LATAM · TEMPORADA 1
+              </span>
+            </div>
+
+            <h1
               style={{
-                width: '8px',
-                height: '8px',
-                borderRadius: '50%',
-                background: '#10b981',
-                boxShadow: '0 0 12px #10b981',
-                animation: 'pulse-dot 1.8s infinite'
-              }}
-            />
-            <span
-              style={{
-                fontFamily: 'var(--font-tactical)',
-                fontSize: '0.88rem',
-                fontWeight: 800,
-                letterSpacing: '0.13em',
-                color: '#ffffff'
+                fontFamily: 'var(--font-display)',
+                fontSize: 'clamp(2.35rem, 5.4vw, 4.2rem)',
+                fontWeight: 900,
+                lineHeight: 1.04,
+                letterSpacing: '0.04em',
+                textTransform: 'uppercase',
+                marginBottom: '18px',
+                textShadow: '0 0 40px rgba(0, 102, 255, 0.45)'
               }}
             >
-              NUEVO PARCHE <span style={{ color: '#00f0ff' }}>{version}</span> · CRYHP SUAVE + ARSENAL ECLIPSE IMPERIAL
-            </span>
-          </a>
-        </div>
+              DOMINA LA{' '}
+              <span className="text-gradient-blue" style={{ display: 'block' }}>
+                ARENA LATAM
+              </span>
+            </h1>
 
-        {/* Floating Protagonist Logo with Holographic Halo */}
-        <div
-          style={{
-            position: 'relative',
-            display: 'flex',
-            justifyContent: 'center',
-            marginBottom: '18px',
-            animation: 'subtle-float 5.5s ease-in-out infinite'
-          }}
-        >
-          <Logo size="hero" showSubtitle={true} />
-        </div>
+            <p
+              style={{
+                maxWidth: '580px',
+                color: '#cbd5e1',
+                fontSize: 'clamp(1rem, 1.5vw, 1.12rem)',
+                lineHeight: 1.72,
+                marginBottom: '28px'
+              }}
+            >
+              Transforma tu estilo entre <strong>soldado táctico</strong> y <strong>lobo letal</strong>. Compite en el ranking oficial en vivo, funda tu clan y equipa skins exclusivas con actualizaciones automáticas.
+            </p>
 
-        {/* High-Impact Futuristic Slogan */}
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(1.75rem, 4.2vw, 3.2rem)',
-            fontWeight: 900,
-            textTransform: 'uppercase',
-            letterSpacing: '0.09em',
-            marginBottom: '14px',
-            textShadow: '0 0 34px rgba(0, 102, 255, 0.55)'
-          }}
-        >
-          <span className="text-gradient-blue">{serverConfig.slogan}</span>
-        </h1>
+            {/* Primary Dual CTAs */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: '14px',
+                marginBottom: '28px'
+              }}
+            >
+              <a
+                href={serverConfig.downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary"
+                style={{ padding: '16px 34px', fontSize: '1.1rem' }}
+                id="hero-download-btn"
+              >
+                <Download size={20} strokeWidth={2.6} />
+                <span>DESCARGAR GRATIS</span>
+              </a>
 
-        <p
-          style={{
-            maxWidth: '720px',
-            margin: '0 auto 34px auto',
-            color: '#cbd5e1',
-            fontSize: 'clamp(1rem, 1.7vw, 1.15rem)',
-            lineHeight: 1.72,
-            textShadow: '0 2px 12px rgba(0, 0, 0, 0.85)'
-          }}
-        >
-          El FPS táctico más frenético de Latinoamérica renace con <strong>ranking oficial en vivo</strong>, guerra de clanes, skins míticas exclusivas y <strong>Launcher NEO con auto-actualizador</strong>.
-        </p>
+              <a
+                href="#ranking"
+                className="btn-secondary"
+                style={{ padding: '15px 26px', fontSize: '1.02rem' }}
+                id="hero-ranking-btn"
+              >
+                <Trophy size={18} color="#00f0ff" />
+                <span>VER RANKING EN VIVO</span>
+              </a>
+            </div>
 
-        {/* Primary Dual CTAs */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '16px',
-            marginBottom: '42px'
-          }}
-        >
-          <a
-            href={serverConfig.downloadUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary"
-            style={{ padding: '17px 38px', fontSize: '1.16rem' }}
-            id="hero-download-btn"
-          >
-            <Download size={21} strokeWidth={2.6} />
-            <span>DESCARGAR {version}</span>
-          </a>
-
-          <a
-            href="#ranking"
-            className="btn-secondary"
-            style={{ padding: '16px 30px', fontSize: '1.08rem' }}
-            id="hero-ranking-btn"
-          >
-            <Trophy size={19} color="#00f0ff" />
-            <span>VER RANKING EN VIVO</span>
-          </a>
-        </div>
-
-        {/* Live Futuristic Telemetry HUD Strip */}
-        <div
-          className="hud-panel"
-          style={{
-            maxWidth: '960px',
-            margin: '0 auto',
-            padding: '20px 24px'
-          }}
-        >
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-              gap: '16px',
-              marginBottom: '16px'
-            }}
-          >
-            {hudStats.map((st) => {
-              const Icon = st.icon;
-              return (
-                <div
-                  key={st.label}
-                  style={{
-                    background: 'rgba(6, 12, 26, 0.72)',
-                    border: `1px solid ${st.accent}33`,
-                    borderRadius: '10px',
-                    padding: '12px 14px',
-                    textAlign: 'left'
-                  }}
-                >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.74rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', fontFamily: 'var(--font-tactical)', fontWeight: 700 }}>
-                    <Icon size={14} color={st.accent} />
-                    <span>{st.label}</span>
-                  </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.08rem', color: st.accent, marginTop: '4px' }}>
-                    {st.value}
-                  </div>
+            {/* Clean Live Community Counters (Zero technical/infra jargon) */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: '12px',
+                maxWidth: '540px'
+              }}
+            >
+              <div
+                style={{
+                  background: 'rgba(8, 15, 32, 0.78)',
+                  border: '1px solid rgba(0, 240, 255, 0.24)',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  backdropFilter: 'blur(10px)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-tactical)', fontWeight: 700, letterSpacing: '0.1em' }}>
+                  <Users size={13} color="#00f0ff" />
+                  <span>SOLDADOS</span>
                 </div>
-              );
-            })}
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 900, color: '#fff', marginTop: '2px' }}>
+                  {Number(totalUsers).toLocaleString('es-VE')}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  background: 'rgba(8, 15, 32, 0.78)',
+                  border: '1px solid rgba(168, 85, 247, 0.28)',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  backdropFilter: 'blur(10px)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-tactical)', fontWeight: 700, letterSpacing: '0.1em' }}>
+                  <Crosshair size={13} color="#a855f7" />
+                  <span>BAJAS</span>
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 900, color: '#fff', marginTop: '2px' }}>
+                  {Number(totalKills).toLocaleString('es-VE')}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  background: 'rgba(8, 15, 32, 0.78)',
+                  border: '1px solid rgba(245, 158, 11, 0.28)',
+                  borderRadius: '12px',
+                  padding: '12px 14px',
+                  backdropFilter: 'blur(10px)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: 'var(--text-muted)', fontFamily: 'var(--font-tactical)', fontWeight: 700, letterSpacing: '0.1em' }}>
+                  <Shield size={13} color="#f59e0b" />
+                  <span>CLANES</span>
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.12rem', fontWeight: 900, color: '#fbbf24', marginTop: '4px' }}>
+                  {totalClans > 0 ? totalClans : 'T1 ABIERTA'}
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '10px',
-              paddingTop: '12px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-              color: '#cbd5e1',
-              fontSize: '0.86rem'
-            }}
-          >
-            <Monitor size={15} color="#00f0ff" />
-            <span>
-              <strong>Windows PC · Instalador directo .exe</strong> con Launcher NEO, creación de cuenta gratuita y parches automáticos.
-            </span>
+          {/* RIGHT COLUMN: Live Holographic Armory & Leader HUD Card */}
+          <div className="hero-right-col">
+            <div
+              className="hud-panel"
+              style={{
+                padding: '24px',
+                borderColor: `${currentItem.accent}66`,
+                boxShadow: `0 24px 60px rgba(0, 0, 0, 0.78), 0 0 42px ${currentItem.accent}28`,
+                transition: 'border-color 0.5s ease, box-shadow 0.5s ease'
+              }}
+            >
+              {/* Top Showcase Header */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '4px 12px',
+                    borderRadius: '9999px',
+                    background: `${currentItem.accent}20`,
+                    border: `1px solid ${currentItem.accent}70`,
+                    color: currentItem.accent,
+                    fontFamily: 'var(--font-tactical)',
+                    fontSize: '0.76rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.12em'
+                  }}
+                >
+                  <Sparkles size={13} />
+                  <span>{currentItem.badge}</span>
+                </span>
+                <span style={{ fontFamily: 'var(--font-tactical)', fontSize: '0.78rem', color: 'var(--text-muted)', letterSpacing: '0.1em' }}>
+                  ARSENAL EXCLUSIVO
+                </span>
+              </div>
+
+              {/* Floating Holographic Weapon Pedestal */}
+              <div
+                style={{
+                  position: 'relative',
+                  height: '205px',
+                  borderRadius: '14px',
+                  background: `radial-gradient(ellipse at 50% 65%, ${currentItem.accent}35 0%, rgba(5, 10, 24, 0.85) 72%)`,
+                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  overflow: 'hidden',
+                  marginBottom: '16px'
+                }}
+              >
+                <img
+                  key={currentItem.title}
+                  src={currentItem.image}
+                  alt={currentItem.title}
+                  style={{
+                    maxHeight: '165px',
+                    maxWidth: '88%',
+                    objectFit: 'contain',
+                    filter: `drop-shadow(0 14px 26px ${currentItem.accent}66)`,
+                    animation: 'subtle-float 4s ease-in-out infinite'
+                  }}
+                />
+                {/* Slide Dots */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '10px',
+                    left: '50%',
+                    transform: 'translateX(-50%)',
+                    display: 'flex',
+                    gap: '7px'
+                  }}
+                >
+                  {featuredShowcase.map((item, idx) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => setSlideIdx(idx)}
+                      aria-label={`Ver ${item.title}`}
+                      style={{
+                        width: idx === slideIdx ? '24px' : '8px',
+                        height: '6px',
+                        borderRadius: '9999px',
+                        border: 'none',
+                        cursor: 'pointer',
+                        background: idx === slideIdx ? currentItem.accent : 'rgba(255,255,255,0.25)',
+                        transition: 'all 0.3s ease'
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <h3 style={{ fontSize: '1.25rem', marginBottom: '4px' }}>{currentItem.title}</h3>
+              <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: '18px' }}>
+                {currentItem.subtitle}
+              </p>
+
+              {/* Current #1 Leader Mini Card */}
+              {leader && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    padding: '12px 14px',
+                    borderRadius: '10px',
+                    background: 'rgba(245, 158, 11, 0.1)',
+                    border: '1px solid rgba(245, 158, 11, 0.35)',
+                    marginBottom: '14px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <Crown size={20} color="#f59e0b" />
+                    <div>
+                      <div style={{ fontSize: '0.7rem', color: '#fbbf24', fontFamily: 'var(--font-tactical)', fontWeight: 800, letterSpacing: '0.12em' }}>
+                        LÍDER ACTUAL #1 KILLS
+                      </div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.98rem', color: '#fff' }}>
+                        {leader.callsign}
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.05rem', color: '#00f0ff' }}>
+                      {leader.kills} KILLS
+                    </div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
+                      K/D {Number(leader.kd || 0).toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Bottom Quick Link */}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', fontSize: '0.8rem', color: '#34d399', fontFamily: 'var(--font-tactical)', fontWeight: 700 }}>
+                  <Radio size={14} />
+                  <span>3 CANALES ACTIVOS · WINDOWS PC</span>
+                </div>
+                <a
+                  href="#actualizaciones"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    color: '#00f0ff',
+                    fontFamily: 'var(--font-tactical)',
+                    fontWeight: 800,
+                    fontSize: '0.84rem',
+                    textDecoration: 'none',
+                    letterSpacing: '0.08em'
+                  }}
+                >
+                  <span>VER ARSENAL</span>
+                  <ChevronRight size={15} />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      {/* Responsive Split Layout */}
+      <style>{`
+        .hero-split-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+          gap: 44px;
+          align-items: center;
+        }
+        @media (max-width: 980px) {
+          .hero-split-grid {
+            grid-template-columns: 1fr;
+            gap: 32px;
+          }
+        }
+      `}</style>
     </section>
   );
 };

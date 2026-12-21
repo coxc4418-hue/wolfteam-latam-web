@@ -13,9 +13,9 @@ const DEFAULT_FALLBACK = {
     total_clans: 0,
     total_kills: 14,
     channels: [
-      { id: 1, name: 'New Players Channel', port: 40707, is_open: 1, enabled: 1 },
-      { id: 2, name: 'Global Channel 1', port: 40707, is_open: 1, enabled: 1 },
-      { id: 3, name: 'Clanes (solo con clan)', port: 8371, is_open: 1, enabled: 1 }
+      { id: 1, name: 'New Players Channel', is_open: 1, enabled: 1 },
+      { id: 2, name: 'Global Channel 1', is_open: 1, enabled: 1 },
+      { id: 3, name: 'Clanes (solo con clan)', is_open: 1, enabled: 1 }
     ]
   },
   ranking_kills: [],
