@@ -1,0 +1,30 @@
+name: Sync Live WolfTeam Stats
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live stats from AWS WolfTeam API
+        run: |
+          curl -fsSL --max-time 15 "http://98.87.11.10/api/public_stats.php" -o live-stats.json
+          python3 -c "import json; d=json.load(open('live-stats.json')); assert d.get('ok') is True and 'server' in d"
+
+      - name: Publish live-stats.json to live-data branch
+        run: |
+          git config --global user.name "WolfTeam LATAM Bot"
+          git config --global user.email "bot@wolfteam-latam.local"
+          mkdir -p /tmp/live-repo
+          cd /tmp/live-repo
+          git init -b live-data
+          cp "${GITHUB_WORKSPACE}/live-stats.json" ./live-stats.json
+          git add live-stats.json
+          git commit -m "chore: sync live server stats"
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live-data

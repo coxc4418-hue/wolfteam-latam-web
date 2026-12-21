@@ -1,0 +1,655 @@
+/* ==========================================================================
+   WOLFTEAM LATAM v2.0 - NEO CYBER-TACTICAL DESIGN SYSTEM
+   Futuristic Dark Esports UI · Holographic HUD · Living Animations
+   ========================================================================== */
+
+:root {
+  /* Deep Space & Obsidian Palette */
+  --bg-dark-0: #02040a;
+  --bg-dark-1: #050a14;
+  --bg-dark-2: #0a1224;
+  --bg-dark-card: rgba(9, 15, 30, 0.72);
+  --bg-dark-card-hover: rgba(14, 24, 48, 0.88);
+  --bg-glass: rgba(5, 10, 22, 0.72);
+
+  /* Cyber Energy Accents */
+  --blue-energy: #0066ff;
+  --blue-energy-light: #3b82f6;
+  --blue-neon: #00f0ff;
+  --cyan-accent: #00e5ff;
+  --violet-neon: #a855f7;
+  --crimson-neon: #f43f5e;
+  --gold-neon: #f59e0b;
+  --emerald-neon: #10b981;
+
+  --blue-glow-ambient: rgba(0, 102, 255, 0.35);
+  --blue-neon-ambient: rgba(0, 240, 255, 0.22);
+
+  /* Metallic HUD Borders */
+  --metal-dark: #111a2e;
+  --metal-light: #8ea4c8;
+  --metal-border: rgba(142, 164, 200, 0.16);
+  --metal-border-active: rgba(0, 240, 255, 0.5);
+
+  /* Typography Colors */
+  --text-white: #ffffff;
+  --text-primary: #f1f5ff;
+  --text-secondary: #98abc7;
+  --text-muted: #647794;
+
+  /* Fonts */
+  --font-display: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-tactical: 'Rajdhani', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --nav-height: 76px;
+  --container-max-width: 1260px;
+
+  /* Glows & Shadows */
+  --glow-btn: 0 0 24px rgba(0, 102, 255, 0.55), 0 0 54px rgba(0, 240, 255, 0.22);
+  --glow-btn-hover: 0 0 36px rgba(0, 102, 255, 0.85), 0 0 80px rgba(0, 240, 255, 0.45);
+  --glow-card: 0 14px 36px -12px rgba(0, 5, 18, 0.85), 0 0 22px rgba(0, 102, 255, 0.08);
+  --glow-card-hover: 0 20px 50px -12px rgba(0, 12, 34, 0.95), 0 0 36px rgba(0, 240, 255, 0.26);
+  --glow-logo: drop-shadow(0 0 18px rgba(0, 102, 255, 0.6)) drop-shadow(0 0 42px rgba(0, 240, 255, 0.35));
+}
+
+/* CSS Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-dark-0);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark-0);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient Cyber Grid + Dual Nebula Lighting */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 50% -5%, rgba(0, 102, 255, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 95% 45%, rgba(168, 85, 247, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 40% at 5% 80%, rgba(0, 240, 255, 0.08) 0%, transparent 65%),
+    linear-gradient(rgba(0, 240, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle CRT / Tactical Scanlines Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.008) 0px,
+    rgba(255, 255, 255, 0.008) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom Futuristic Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark-0);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #0066ff, #00f0ff);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00f0ff, #a855f7);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-white);
+  line-height: 1.18;
+}
+
+.font-tactical {
+  font-family: var(--font-tactical);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text-gradient-blue {
+  background: linear-gradient(125deg, #ffffff 8%, #7cc4ff 48%, #00f0ff 82%, #c084fc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: text-shimmer 7s linear infinite;
+}
+
+.text-gradient-cyber {
+  background: linear-gradient(120deg, #00f0ff 0%, #3b82f6 50%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-energy {
+  color: var(--blue-neon);
+  text-shadow: 0 0 14px rgba(0, 240, 255, 0.55);
+}
+
+/* Layout Utilities */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.section-wrapper {
+  padding-top: 104px;
+  padding-bottom: 104px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Cyber Section Divider */
+.cyber-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 102, 255, 0.35) 25%, rgba(0, 240, 255, 0.75) 50%, rgba(168, 85, 247, 0.35) 75%, transparent 100%);
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.section-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 56px auto;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(90deg, rgba(0, 102, 255, 0.16), rgba(0, 240, 255, 0.12), rgba(168, 85, 247, 0.14));
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  padding: 7px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-tactical);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--blue-neon);
+  margin-bottom: 18px;
+  box-shadow: 0 0 22px rgba(0, 102, 255, 0.22), inset 0 0 12px rgba(0, 240, 255, 0.08);
+}
+
+.section-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--blue-neon);
+  box-shadow: 0 0 10px var(--blue-neon);
+  animation: pulse-dot 1.8s infinite;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-description {
+  font-size: 1.06rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+/* Holographic Tactical Card */
+.tactical-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(11, 20, 40, 0.82) 0%, rgba(5, 10, 22, 0.88) 100%);
+  border: 1px solid var(--metal-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 14px;
+  padding: 28px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  overflow: hidden;
+  box-shadow: var(--glow-card);
+}
+
+.tactical-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue-neon), var(--violet-neon), transparent);
+  opacity: 0.35;
+  transition: opacity 0.35s ease;
+}
+
+.tactical-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.tactical-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--metal-border-active);
+  box-shadow: var(--glow-card-hover);
+  background: linear-gradient(155deg, rgba(15, 28, 56, 0.92) 0%, rgba(7, 13, 28, 0.94) 100%);
+}
+
+.tactical-card:hover::before,
+.tactical-card:hover::after {
+  opacity: 1;
+}
+
+/* Futuristic Chamfered HUD Card */
+.hud-panel {
+  position: relative;
+  background: linear-gradient(160deg, rgba(10, 18, 36, 0.88) 0%, rgba(4, 8, 18, 0.92) 100%);
+  border: 1px solid rgba(0, 240, 255, 0.24);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0066ff 20%, #00f0ff 50%, #a855f7 80%, transparent);
+}
+
+/* Futuristic Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  background: linear-gradient(135deg, #0077ff 0%, #0047cc 55%, #00a8ff 100%);
+  background-size: 200% auto;
+  color: var(--text-white);
+  font-family: var(--font-tactical);
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 15px 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 240, 255, 0.6);
+  box-shadow: var(--glow-btn);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.65s ease;
+}
+
+.btn-primary:hover {
+  background-position: right center;
+  box-shadow: var(--glow-btn-hover);
+  border-color: var(--blue-neon);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(12, 22, 42, 0.68);
+  color: var(--text-white);
+  font-family: var(--font-tactical);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 14px 30px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 240, 255, 0.26);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(18, 34, 68, 0.9);
+  border-color: var(--blue-neon);
+  color: var(--blue-neon);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+/* Filter Pill Buttons */
+.cyber-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  font-family: var(--font-tactical);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(12, 20, 38, 0.78);
+  color: var(--text-secondary);
+  border: 1px solid rgba(142, 164, 200, 0.2);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cyber-pill:hover {
+  color: var(--text-white);
+  border-color: rgba(0, 240, 255, 0.45);
+}
+
+.cyber-pill.active {
+  background: linear-gradient(135deg, rgba(0, 102, 255, 0.35), rgba(0, 240, 255, 0.2));
+  color: #ffffff;
+  border-color: var(--blue-neon);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
+}
+
+/* Scroll Reveal Animations */
+.reveal-node {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-node.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal-node.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal-node.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal-node.is-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Keyframes */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes radar-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-beam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+}
+
+/* Live Ticker Track */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 36s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Futuristic Data Table */
+.cyber-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cyber-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  min-width: 680px;
+}
+
+.cyber-table thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-family: var(--font-tactical);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+}
+
+.cyber-table tbody tr {
+  background: rgba(10, 18, 36, 0.65);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cyber-table tbody tr:hover {
+  background: rgba(16, 30, 62, 0.92);
+  transform: scale(1.005);
+  box-shadow: 0 0 22px rgba(0, 240, 255, 0.14);
+}
+
+.cyber-table tbody td {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  vertical-align: middle;
+}
+
+.cyber-table tbody td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.cyber-table tbody td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* Utility Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding-top: 68px;
+    padding-bottom: 68px;
+  }
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+img, svg, video {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .section-wrapper {
+    padding-top: 54px;
+    padding-bottom: 54px;
+  }
+  .section-title {
+    font-size: 1.82rem;
+  }
+  .section-description {
+    font-size: 0.95rem;
+  }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.02rem;
+  }
+  .tactical-card {
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-node {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}
